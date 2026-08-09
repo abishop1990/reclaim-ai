@@ -1,0 +1,57 @@
+# AI Data Permission Cockpit
+
+Not logs for engineers. Accountability for everyone else.
+
+This prototype answers the Claude Impact Portland governance prompt:
+
+> Make an agent's behavior legible to someone who isn't an engineer: what it did, on whose authority, and how to stop it.
+
+## What It Does
+
+The app runs a local privacy preflight before text is sent to an AI assistant:
+
+1. Detects sensitive data in a messy note.
+2. Explains each finding in plain language.
+3. Lets the user allow, mask, or block data categories.
+4. Produces the sanitized prompt the AI would actually see.
+5. Creates a local data-use receipt.
+6. Revokes a receipt by blocking future local reuse of matching values.
+
+## What Is Real
+
+- Local deterministic scanning for PII, credentials, secrets, and sensitive context.
+- Permission controls by data category.
+- Sanitized prompt generation.
+- Local receipts stored in browser storage.
+- Revocation denylist using value hashes.
+- Future scans force revoked values to blocked.
+
+## What Is Simulated
+
+- The model provider call is mocked.
+- The provider retention summary is an example receipt, not a live policy lookup.
+- The local vault is a demo vault, not production-grade encrypted storage.
+
+## Privacy Limits
+
+Revocation fully controls only data this app manages locally. It cannot unsend plaintext already disclosed to a hosted provider. The prototype is intentionally honest about that boundary.
+
+## Run
+
+Open `index.html` in a browser, or serve this folder with any static file server.
+
+```powershell
+python -m http.server 4173
+```
+
+Then open `http://localhost:4173`.
+
+## Demo Path
+
+1. Click `Load Portland case note`.
+2. Click `Scan note`.
+3. Review findings and permission controls.
+4. Click `Create safe AI request`.
+5. Click `Revoke local access`.
+6. Click `Scan note` again and see revoked values forced to blocked.
+

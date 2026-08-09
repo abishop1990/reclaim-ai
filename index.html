@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Data Permission Cockpit</title>
+    <meta name="description" content="A local privacy preflight, consent receipt, and revocation cockpit for AI data sharing.">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Claude Impact Portland - Governance</p>
+        <h1>AI Data Permission Cockpit</h1>
+        <p class="lede">See what AI is about to use, decide what may leave your control, and revoke future local access.</p>
+      </div>
+      <div class="promise">
+        <span>You own the original.</span>
+        <strong>The AI only sees what you approve.</strong>
+      </div>
+    </header>
+
+    <main class="app">
+      <section class="panel input-panel" aria-labelledby="input-title">
+        <div class="panel-head">
+          <div>
+            <p class="step">1</p>
+            <h2 id="input-title">Your Note</h2>
+          </div>
+          <span class="status neutral" id="inputStatus">Local only</span>
+        </div>
+        <p class="hint">Paste text before sending it to an AI assistant. The scan runs in this browser.</p>
+        <textarea id="rawText" spellcheck="false" aria-label="Text to inspect before sending to AI"></textarea>
+        <div class="actions">
+          <button id="loadSample" type="button">Load Portland case note</button>
+          <button id="scanButton" class="primary" type="button">Scan note</button>
+          <button id="resetButton" class="ghost" type="button">Reset</button>
+        </div>
+        <div class="mini-ledger">
+          <h3>What this controls</h3>
+          <p>It controls the data sources and prompt values managed here. It cannot undo text already sent directly inside another app.</p>
+        </div>
+      </section>
+
+      <section class="panel findings-panel" aria-labelledby="findings-title">
+        <div class="panel-head">
+          <div>
+            <p class="step">2</p>
+            <h2 id="findings-title">What AI Is Asking To Use</h2>
+          </div>
+          <span class="status attention" id="riskStatus">Needs scan</span>
+        </div>
+
+        <div class="score-row" aria-live="polite">
+          <div>
+            <strong id="findingCount">0</strong>
+            <span>findings</span>
+          </div>
+          <div>
+            <strong id="blockedCount">0</strong>
+            <span>blocked</span>
+          </div>
+          <div>
+            <strong id="revokedCount">0</strong>
+            <span>revoked</span>
+          </div>
+        </div>
+
+        <div id="categoryControls" class="category-controls empty">
+          <p>Scan a note to see data categories and permission controls.</p>
+        </div>
+
+        <div class="highlight-box">
+          <h3>Plain-English Findings</h3>
+          <div id="findingsList" class="findings-list empty">No findings yet.</div>
+        </div>
+      </section>
+
+      <section class="panel output-panel" aria-labelledby="output-title">
+        <div class="panel-head">
+          <div>
+            <p class="step">3</p>
+            <h2 id="output-title">What Will Be Shared</h2>
+          </div>
+          <span class="status safe" id="shareStatus">Not sent</span>
+        </div>
+
+        <div class="payload-grid">
+          <div>
+            <div class="section-title">
+              <h3>Safe AI Request</h3>
+              <span id="payloadBadge">Waiting</span>
+            </div>
+            <pre id="safePrompt" class="prompt-box">Scan a note to generate the safe prompt.</pre>
+          </div>
+
+          <div>
+            <div class="section-title">
+              <h3>Mock AI Response</h3>
+              <span>Simulated</span>
+            </div>
+            <div id="mockResponse" class="response-box">No provider request has been created.</div>
+          </div>
+        </div>
+
+        <div class="actions output-actions">
+          <button id="sendButton" class="primary" type="button" disabled>Create safe AI request</button>
+          <button id="copyReceiptButton" type="button" disabled>Copy receipt JSON</button>
+        </div>
+
+        <div class="receipt-card" id="receiptCard">
+          <div class="section-title">
+            <h3>Data Use Receipt</h3>
+            <span id="receiptStatus">No receipt</span>
+          </div>
+          <div id="receiptBody" class="receipt-body">Create a safe request to record consent.</div>
+          <button id="revokeButton" class="danger" type="button" disabled>Revoke local access</button>
+        </div>
+
+        <div class="truth-box">
+          <h3>What revocation means here</h3>
+          <p>Revoked locally means this app blocks future reuse of matching original values. Text already processed by an outside provider remains governed by that provider's retention policy.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Built for a Portland Monday morning workflow.</span>
+      <span>Real: scanning, masking, receipts, revocation. Simulated: provider call.</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
