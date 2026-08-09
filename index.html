@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Reclaim AI</title>
     <meta name="description" content="A local privacy preflight, consent receipt, and revocation cockpit for AI data sharing.">
-    <link rel="stylesheet" href="styles.css?v=e55ccfb">
+    <link rel="stylesheet" href="styles.css?v=human-trust">
   </head>
   <body>
     <header class="topbar">
@@ -17,9 +17,9 @@
           <li>Load sample</li>
           <li>Scan locally</li>
           <li>Create receipt</li>
-          <li>Run proof</li>
+          <li>Run safety check</li>
           <li>Revoke</li>
-          <li>Run proof again</li>
+          <li>Check again</li>
         </ol>
       </div>
       <div class="promise">
@@ -29,7 +29,7 @@
     </header>
 
     <section class="rubric-strip" aria-label="Hackathon criteria fit">
-      <div><strong>Technical skill</strong><span>Real local scanning, sanitization, hashes, revocation.</span></div>
+      <div><strong>Technical skill</strong><span>Real local scanning, sanitization, tamper checks, revocation.</span></div>
       <div><strong>Problem fit</strong><span>What AI used, who approved it, how to stop it.</span></div>
       <div><strong>Local impact</strong><span>Built for a Portland nonprofit caseworker.</span></div>
       <div><strong>Ingenuity</strong><span>Consent receipt plus provable future-use blocking.</span></div>
@@ -91,6 +91,11 @@
           </div>
         </div>
 
+        <div id="scanReassurance" class="scan-reassurance" aria-live="polite">
+          <strong>Your original text has not been sent to AI.</strong>
+          <span>Scan a note to see what should be hidden, blocked, or reviewed first.</span>
+        </div>
+
         <div id="categoryControls" class="category-controls empty">
           <p>Scan a note to see data categories and permission controls.</p>
         </div>
@@ -117,8 +122,17 @@
               <span>Agent</span><strong>Client Note Assistant</strong>
               <span>Authority</span><strong>Caseworker approval in this cockpit</strong>
               <span>Purpose</span><strong>Rewrite support note from sanitized text only</strong>
-              <span>Stop control</span><strong>Revoke local access</strong>
+              <span>Stop control</span><strong>Stop this data from being used again</strong>
             </div>
+          </div>
+
+          <div class="trust-boundary">
+            <h3>Trust Boundary</h3>
+            <dl>
+              <div><dt>Real</dt><dd>Local scan, masking, receipt, tamper check, future-use blocking.</dd></div>
+              <div><dt>Simulated</dt><dd>The AI response. No outside model receives this demo note.</dd></div>
+              <div><dt>Not claimed</dt><dd>Deleting data from providers after it has already left this app.</dd></div>
+            </dl>
           </div>
 
           <div>
@@ -140,17 +154,17 @@
 
         <div class="actions output-actions">
           <button id="sendButton" class="primary" type="button" disabled>Create safe AI request</button>
-          <button id="copyReceiptButton" type="button" disabled>Copy receipt JSON</button>
+          <button id="copyReceiptButton" type="button" disabled>Copy permission receipt</button>
           <button id="downloadReceiptButton" type="button" disabled>Download receipt</button>
         </div>
 
         <div class="receipt-card" id="receiptCard">
           <div class="section-title">
-            <h3>Data Use Receipt</h3>
+            <h3>What AI Was Allowed To See</h3>
             <span id="receiptStatus">No receipt</span>
           </div>
           <div id="receiptBody" class="receipt-body">Create a safe request to record consent.</div>
-          <button id="revokeButton" class="danger" type="button" disabled>Revoke local access</button>
+          <button id="revokeButton" class="danger" type="button" disabled>Stop this data from being used again</button>
         </div>
 
         <div class="truth-box">
@@ -165,19 +179,19 @@
             <li>Load the Portland case note.</li>
             <li>Scan locally and call out secrets, identity, health, finance, and housing risk.</li>
             <li>Create the safe AI request and show the receipt.</li>
-            <li>Revoke local access and scan again to show future-use blocking.</li>
+            <li>Stop this data from being used again and scan again to show future-use blocking.</li>
           </ol>
         </details>
 
         <div class="proof-card">
           <div class="section-title">
-            <h3>Proof Checks</h3>
+            <h3>Safety Check</h3>
             <span id="proofStatus">Not run</span>
           </div>
-          <p>Run quick checks against the current scan to verify the demo claims.</p>
-          <button id="runProofButton" type="button">Run proof checks</button>
+          <p>Confirms what stayed local, what was removed, and what revocation now blocks.</p>
+          <button id="runProofButton" type="button">Run safety check</button>
           <ul id="proofList" class="proof-list">
-            <li>Load and scan a note to run proof checks.</li>
+            <li>Load and scan a note to run the safety check.</li>
           </ul>
         </div>
 
@@ -190,11 +204,11 @@
             </div>
             <div>
               <dt>What does revoke actually mean?</dt>
-              <dd>It blocks future local reuse of matching original values by storing hashes in a denylist.</dd>
+              <dd>It blocks future local reuse of matching original values without saving the original private text.</dd>
             </div>
             <div>
               <dt>What is real versus simulated?</dt>
-              <dd>Real: scan, policy controls, sanitized payload, receipt hash, proof checks, revocation. Simulated: the model response.</dd>
+              <dd>Real: scan, policy controls, sanitized payload, receipt tamper check, safety checks, revocation. Simulated: the model response.</dd>
             </div>
             <div>
               <dt>What are you not claiming?</dt>
@@ -210,6 +224,6 @@
       <span>Real: scanning, masking, receipts, revocation. Simulated: provider call.</span>
     </footer>
 
-    <script src="app.js?v=e55ccfb"></script>
+    <script src="app.js?v=human-trust"></script>
   </body>
 </html>

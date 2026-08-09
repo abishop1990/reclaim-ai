@@ -18,8 +18,8 @@ A Portland nonprofit caseworker who wants AI help rewriting a client-support not
 - Safe prompt preview.
 - Mock provider response.
 - Data-use receipt.
-- Receipt integrity hash.
-- Visible proof checks.
+- Permission receipt tamper check.
+- Visible safety check.
 - Revocation that blocks future local reuse of matching values.
 
 ## Acceptance Tests
@@ -29,13 +29,13 @@ A Portland nonprofit caseworker who wants AI help rewriting a client-support not
 - Contact and client identity data default to masked.
 - Changing a permission updates the safe prompt.
 - A mock receipt records what was detected, allowed, masked, and blocked.
-- The receipt integrity hash verifies locally.
-- Revoking a receipt marks it revoked and stores value hashes.
+- The permission receipt tamper check verifies locally.
+- Revoking a receipt marks it revoked and blocks future reuse without storing original private text.
 - Re-scanning the same note forces matching values to blocked with a revoked explanation.
 
 ## Hackathon Criteria Fit
 
-- Technical skill: real client-side scanning, state, sanitization, receipts, integrity checks, proof checks, and revocation.
+- Technical skill: real client-side scanning, state, sanitization, receipts, tamper checks, safety checks, and revocation.
 - Problem fit: directly answers what the agent used, who allowed it, and how to stop future use.
 - Local impact: Portland nonprofit/caseworker workflow that could be used Monday.
 - Ingenuity: combines DLP, consent receipts, and revocation semantics for non-technical users.

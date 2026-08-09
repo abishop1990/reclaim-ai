@@ -2,7 +2,7 @@
   "name": "reclaim-ai",
   "version": "0.1.0",
   "private": true,
-  "description": "Local privacy preflight, consent receipt, proof checks, and revocation cockpit for AI data sharing.",
+  "description": "Local privacy preflight, permission receipt, safety checks, and revocation cockpit for AI data sharing.",
   "scripts": {
     "start": "python -m http.server 4173"
   }

@@ -64,7 +64,7 @@ const categoryMeta = {
     reason: "Payment details should be blocked before sharing."
   },
   apiKey: {
-    label: "API key or token",
+    label: "Possible account secret",
     token: "API_KEY",
     severity: "critical",
     defaultAction: "block",
@@ -134,6 +134,7 @@ const el = {
   findingCount: document.getElementById("findingCount"),
   blockedCount: document.getElementById("blockedCount"),
   revokedCount: document.getElementById("revokedCount"),
+  scanReassurance: document.getElementById("scanReassurance"),
   categoryControls: document.getElementById("categoryControls"),
   findingsList: document.getElementById("findingsList"),
   safePrompt: document.getElementById("safePrompt"),
@@ -360,16 +361,32 @@ function renderSummary() {
   const findingsCount = state.findings.length;
   const revoked = state.findings.filter((finding) => finding.revoked).length;
   const blocked = countByAction("block");
+  const masked = countByAction("mask");
   el.findingCount.textContent = findingsCount;
   el.blockedCount.textContent = blocked;
   el.revokedCount.textContent = revoked;
 
   if (!findingsCount) {
     setStatus(el.riskStatus, "attention", "Needs scan");
+    el.scanReassurance.className = "scan-reassurance";
+    el.scanReassurance.innerHTML = `
+      <strong>Your original text has not been sent to AI.</strong>
+      <span>Scan a note to see what should be hidden, blocked, or reviewed first.</span>
+    `;
   } else if (state.findings.some((finding) => finding.severity === "critical")) {
     setStatus(el.riskStatus, "blocked", "Sensitive data found");
+    el.scanReassurance.className = "scan-reassurance active";
+    el.scanReassurance.innerHTML = `
+      <strong>Good news: this scan happened on your device.</strong>
+      <span>${findingsCount} private detail${findingsCount === 1 ? "" : "s"} found. ${blocked} high-risk item${blocked === 1 ? "" : "s"} blocked and ${masked} item${masked === 1 ? "" : "s"} hidden before any mock AI request.</span>
+    `;
   } else {
     setStatus(el.riskStatus, "attention", "Needs review");
+    el.scanReassurance.className = "scan-reassurance active";
+    el.scanReassurance.innerHTML = `
+      <strong>Good news: this scan happened on your device.</strong>
+      <span>${findingsCount} detail${findingsCount === 1 ? "" : "s"} found for review before any mock AI request.</span>
+    `;
   }
 }
 
@@ -484,7 +501,7 @@ function renderReceipt() {
       <div><dt>Who approved it</dt><dd>${escapeHtml(receipt.authority)}</dd></div>
       <div><dt>Data found</dt><dd>${escapeHtml(receipt.categoriesDetected.join(", "))}</dd></div>
       <div><dt>Prepared request</dt><dd>${receipt.allowedCount} allowed, ${receipt.maskedCount} masked, ${receipt.blockedCount} blocked</dd></div>
-      <div><dt>Receipt integrity</dt><dd>Local hash ${escapeHtml(integrityPreview)}. This is tamper-evidence, not a digital signature.</dd></div>
+      <div><dt>Tamper check</dt><dd>Verified locally (${escapeHtml(integrityPreview)}). This is not a digital signature.</dd></div>
       <div><dt>How access can stop</dt><dd>${escapeHtml(receipt.revocationSummary)}</dd></div>
     </dl>
   `;
@@ -528,7 +545,7 @@ async function createReceipt() {
     rawTextHash,
     valueHashes,
     status: "active",
-    revocationSummary: "Revoking blocks this app from future local reuse of matching original values."
+    revocationSummary: "Stopping use blocks this app from future local reuse of matching original values."
   };
   receipt.integrityHash = await receiptIntegrityHash(receipt);
 
@@ -573,7 +590,7 @@ function copyReceipt() {
   navigator.clipboard.writeText(JSON.stringify(state.currentReceipt, null, 2));
   el.copyReceiptButton.textContent = "Copied";
   setTimeout(() => {
-    el.copyReceiptButton.textContent = "Copy receipt JSON";
+    el.copyReceiptButton.textContent = "Copy permission receipt";
   }, 1200);
 }
 
@@ -650,13 +667,13 @@ async function runProofChecks() {
   results.push({
     ok: Boolean(state.currentReceipt) && receiptLeaks.length === 0,
     label: "Receipt stores hashes and sanitized text, not raw fixtures",
-    detail: state.currentReceipt ? "No known blocked fixture appears in the receipt JSON" : "Create a receipt first"
+    detail: state.currentReceipt ? "No known blocked fixture appears in the permission receipt" : "Create a receipt first"
   });
 
   const receiptOk = state.currentReceipt ? await verifyReceipt(state.currentReceipt) : false;
   results.push({
     ok: receiptOk,
-    label: "Receipt integrity hash verifies locally",
+    label: "Receipt tamper check verifies locally",
     detail: state.currentReceipt?.integrityHash ? `${state.currentReceipt.integrityHash.slice(0, 16)}...` : "No receipt hash yet"
   });
 

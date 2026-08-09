@@ -330,6 +330,7 @@ textarea {
 .mini-ledger,
 .local-proof,
 .authority-card,
+.trust-boundary,
 .truth-box,
 .receipt-card,
 .highlight-box,
@@ -343,6 +344,33 @@ textarea {
 
 .local-proof {
   background: var(--green-bg);
+}
+
+.scan-reassurance {
+  display: grid;
+  gap: 4px;
+  margin: -2px 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--blue-bg);
+  padding: 12px;
+}
+
+.scan-reassurance strong {
+  color: var(--blue);
+}
+
+.scan-reassurance span {
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.scan-reassurance.active {
+  background: var(--green-bg);
+}
+
+.scan-reassurance.active strong {
+  color: var(--green);
 }
 
 .local-proof p {
@@ -519,6 +547,30 @@ code {
 .authority-card {
   margin-top: 0;
   background: var(--blue-bg);
+}
+
+.trust-boundary {
+  margin-top: 0;
+  background: rgba(255, 253, 248, 0.92);
+}
+
+.trust-boundary dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.trust-boundary div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+
+.trust-boundary div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
 }
 
 .authority-grid {
@@ -716,6 +768,7 @@ footer {
 
   .category-card,
   .authority-grid,
+  .trust-boundary div,
   .receipt-body div {
     grid-template-columns: 1fr;
   }
