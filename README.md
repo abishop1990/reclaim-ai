@@ -99,6 +99,8 @@ Then enable GitHub Pages from the `master` branch and repository root.
 
 > DLP tells security what leaked. AI gateways control traffic. Consent platforms record permission. This cockpit makes AI data sharing understandable and revocable for the person whose data is at stake.
 
+For the final presentation script, submission blurb, judge answers, and click-by-click run of show, use [docs/final-demo-pack.md](docs/final-demo-pack.md).
+
 ## Latest Validation
 
 - `node --check app.js` passed.
