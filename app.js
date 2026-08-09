@@ -110,11 +110,11 @@ const state = {
   policy: {},
   sanitizedText: "",
   vault: {},
-  receipts: loadJson("adpc_receipts", []),
-  revocations: loadJson("adpc_revocations", {
+  receipts: [],
+  revocations: {
     receiptIds: [],
     valueHashes: []
-  }),
+  },
   currentReceipt: null
 };
 
@@ -464,16 +464,12 @@ function renderSafePrompt() {
 
 function renderReceipt() {
   if (!state.currentReceipt) {
-    const latest = state.receipts[0];
-    if (!latest) {
-      el.receiptStatus.textContent = "No receipt";
-      el.receiptBody.textContent = "Create a safe request to record consent.";
-      el.revokeButton.disabled = true;
-      el.copyReceiptButton.disabled = true;
-      el.downloadReceiptButton.disabled = true;
-      return;
-    }
-    state.currentReceipt = latest;
+    el.receiptStatus.textContent = "No receipt";
+    el.receiptBody.textContent = "Create a safe request to record consent.";
+    el.revokeButton.disabled = true;
+    el.copyReceiptButton.disabled = true;
+    el.downloadReceiptButton.disabled = true;
+    return;
   }
 
   const receipt = state.currentReceipt;
@@ -496,7 +492,6 @@ function renderReceipt() {
 
 async function scanNote() {
   state.rawText = el.rawText.value.trim();
-  state.currentReceipt = null;
   el.mockResponse.textContent = "No provider request has been created.";
   if (!state.rawText) {
     state.findings = [];
