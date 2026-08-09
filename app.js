@@ -125,6 +125,7 @@ const el = {
   resetButton: document.getElementById("resetButton"),
   sendButton: document.getElementById("sendButton"),
   copyReceiptButton: document.getElementById("copyReceiptButton"),
+  downloadReceiptButton: document.getElementById("downloadReceiptButton"),
   revokeButton: document.getElementById("revokeButton"),
   inputStatus: document.getElementById("inputStatus"),
   riskStatus: document.getElementById("riskStatus"),
@@ -442,6 +443,7 @@ function renderReceipt() {
       el.receiptBody.textContent = "Create a safe request to record consent.";
       el.revokeButton.disabled = true;
       el.copyReceiptButton.disabled = true;
+      el.downloadReceiptButton.disabled = true;
       return;
     }
     state.currentReceipt = latest;
@@ -451,6 +453,7 @@ function renderReceipt() {
   el.receiptStatus.textContent = receipt.status;
   el.revokeButton.disabled = receipt.status === "revoked";
   el.copyReceiptButton.disabled = false;
+  el.downloadReceiptButton.disabled = false;
   el.receiptBody.innerHTML = `
     <dl>
       <div><dt>What happened</dt><dd>${escapeHtml(receipt.whatHappened)}</dd></div>
@@ -548,6 +551,19 @@ function copyReceipt() {
   }, 1200);
 }
 
+function downloadReceipt() {
+  if (!state.currentReceipt) return;
+  const blob = new Blob([JSON.stringify(state.currentReceipt, null, 2)], {
+    type: "application/json"
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `${state.currentReceipt.id}.json`;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
 function resetApp() {
   state.rawText = "";
   state.findings = [];
@@ -587,6 +603,7 @@ el.scanButton.addEventListener("click", scanNote);
 el.resetButton.addEventListener("click", resetApp);
 el.sendButton.addEventListener("click", createReceipt);
 el.copyReceiptButton.addEventListener("click", copyReceipt);
+el.downloadReceiptButton.addEventListener("click", downloadReceipt);
 el.revokeButton.addEventListener("click", revokeCurrentReceipt);
 el.rawText.addEventListener("input", () => {
   state.rawText = el.rawText.value;

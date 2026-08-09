@@ -55,3 +55,14 @@ Then open `http://localhost:4173`.
 5. Click `Revoke local access`.
 6. Click `Scan note` again and see revoked values forced to blocked.
 
+## Resolved Assumptions
+
+- The core demo does not require a live Claude/OpenAI API call, so it stays within the no-paid-managed-services constraint.
+- The app uses synthetic data only.
+- The provider interaction is labeled as mocked.
+- The repo can be public because it contains no real secrets, credentials, or private data.
+- Revocation is framed as local future-use blocking, not impossible third-party deletion.
+
+## Pitch
+
+> DLP tells security what leaked. AI gateways control traffic. Consent platforms record permission. This cockpit makes AI data sharing understandable and revocable for the person whose data is at stake.

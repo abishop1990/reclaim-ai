@@ -37,8 +37,12 @@
           <button id="resetButton" class="ghost" type="button">Reset</button>
         </div>
         <div class="mini-ledger">
-          <h3>What this controls</h3>
-          <p>It controls the data sources and prompt values managed here. It cannot undo text already sent directly inside another app.</p>
+          <h3>Governance questions</h3>
+          <ul class="plain-list">
+            <li><strong>What did AI try to use?</strong> The scan lists every detected data category.</li>
+            <li><strong>Who allowed it?</strong> The receipt records caseworker approval.</li>
+            <li><strong>How do I stop it?</strong> Revocation blocks matching values from future local use.</li>
+          </ul>
         </div>
       </section>
 
@@ -86,6 +90,16 @@
         </div>
 
         <div class="payload-grid">
+          <div class="authority-card">
+            <h3>Authority Boundary</h3>
+            <div class="authority-grid">
+              <span>Agent</span><strong>Client Note Assistant</strong>
+              <span>Authority</span><strong>Caseworker approval in this cockpit</strong>
+              <span>Purpose</span><strong>Rewrite support note from sanitized text only</strong>
+              <span>Stop control</span><strong>Revoke local access</strong>
+            </div>
+          </div>
+
           <div>
             <div class="section-title">
               <h3>Safe AI Request</h3>
@@ -106,6 +120,7 @@
         <div class="actions output-actions">
           <button id="sendButton" class="primary" type="button" disabled>Create safe AI request</button>
           <button id="copyReceiptButton" type="button" disabled>Copy receipt JSON</button>
+          <button id="downloadReceiptButton" type="button" disabled>Download receipt</button>
         </div>
 
         <div class="receipt-card" id="receiptCard">
@@ -121,6 +136,17 @@
           <h3>What revocation means here</h3>
           <p>Revoked locally means this app blocks future reuse of matching original values. Text already processed by an outside provider remains governed by that provider's retention policy.</p>
         </div>
+
+        <details class="demo-notes">
+          <summary>Presenter checklist</summary>
+          <ol>
+            <li>Reset the app.</li>
+            <li>Load the Portland case note.</li>
+            <li>Scan locally and call out secrets, identity, health, finance, and housing risk.</li>
+            <li>Create the safe AI request and show the receipt.</li>
+            <li>Revoke local access and scan again to show future-use blocking.</li>
+          </ol>
+        </details>
       </section>
     </main>
 

@@ -232,6 +232,7 @@ h3 {
 .hint,
 .mini-ledger p,
 .truth-box p,
+.demo-notes,
 .finding p,
 .category-card p,
 .muted {
@@ -259,6 +260,7 @@ textarea {
 }
 
 .mini-ledger,
+.authority-card,
 .truth-box,
 .receipt-card,
 .highlight-box {
@@ -267,6 +269,17 @@ textarea {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: rgba(247, 245, 239, 0.7);
+}
+
+.plain-list {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text);
+}
+
+.plain-list li {
+  margin-bottom: 8px;
+  line-height: 1.42;
 }
 
 .score-row {
@@ -423,6 +436,26 @@ code {
   gap: 14px;
 }
 
+.authority-card {
+  margin-top: 0;
+  background: var(--blue-bg);
+}
+
+.authority-grid {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 8px 12px;
+}
+
+.authority-grid span {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.authority-grid strong {
+  color: var(--ink);
+}
+
 .prompt-box,
 .response-box {
   min-height: 184px;
@@ -475,6 +508,20 @@ dd {
   color: var(--text);
 }
 
+.demo-notes {
+  margin-top: 14px;
+}
+
+.demo-notes summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.demo-notes li {
+  margin: 8px 0;
+}
+
 footer {
   display: flex;
   justify-content: space-between;
@@ -510,6 +557,7 @@ footer {
   }
 
   .category-card,
+  .authority-grid,
   .receipt-body div {
     grid-template-columns: 1fr;
   }
