@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>AI Data Permission Cockpit</title>
+    <title>Reclaim AI</title>
     <meta name="description" content="A local privacy preflight, consent receipt, and revocation cockpit for AI data sharing.">
     <link rel="stylesheet" href="styles.css">
   </head>
@@ -11,12 +11,12 @@
     <header class="topbar">
       <div>
         <p class="eyebrow">Claude Impact Portland - Governance</p>
-        <h1>AI Data Permission Cockpit</h1>
-        <p class="lede">See what AI is about to use, decide what may leave your control, and revoke future local access.</p>
+        <h1>Reclaim AI</h1>
+        <p class="lede">Own what AI can use. See the data, approve the purpose, and take back future access.</p>
       </div>
       <div class="promise">
         <span>You own the original.</span>
-        <strong>The AI only sees what you approve.</strong>
+        <strong>The prepared request contains only what you approve.</strong>
       </div>
     </header>
 
@@ -147,6 +147,18 @@
             <li>Revoke local access and scan again to show future-use blocking.</li>
           </ol>
         </details>
+
+        <div class="proof-card">
+          <div class="section-title">
+            <h3>Proof Checks</h3>
+            <span id="proofStatus">Not run</span>
+          </div>
+          <p>Run quick checks against the current scan to verify the demo claims.</p>
+          <button id="runProofButton" type="button">Run proof checks</button>
+          <ul id="proofList" class="proof-list">
+            <li>Load and scan a note to run proof checks.</li>
+          </ul>
+        </div>
       </section>
     </main>
 

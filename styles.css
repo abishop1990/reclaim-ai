@@ -263,7 +263,8 @@ textarea {
 .authority-card,
 .truth-box,
 .receipt-card,
-.highlight-box {
+.highlight-box,
+.proof-card {
   margin-top: 18px;
   padding: 14px;
   border: 1px solid var(--line);
@@ -520,6 +521,46 @@ dd {
 
 .demo-notes li {
   margin: 8px 0;
+}
+
+.proof-card p {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.proof-list {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proof-list li {
+  display: grid;
+  gap: 3px;
+  border: 1px solid var(--line);
+  border-left-width: 5px;
+  border-radius: 8px;
+  background: white;
+  padding: 10px;
+}
+
+.proof-list li.pass {
+  border-left-color: var(--green);
+}
+
+.proof-list li.warn {
+  border-left-color: var(--yellow);
+}
+
+.proof-list li.fail {
+  border-left-color: var(--red);
+}
+
+.proof-list span {
+  color: var(--muted);
+  line-height: 1.35;
 }
 
 footer {

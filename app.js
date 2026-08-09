@@ -126,6 +126,7 @@ const el = {
   sendButton: document.getElementById("sendButton"),
   copyReceiptButton: document.getElementById("copyReceiptButton"),
   downloadReceiptButton: document.getElementById("downloadReceiptButton"),
+  runProofButton: document.getElementById("runProofButton"),
   revokeButton: document.getElementById("revokeButton"),
   inputStatus: document.getElementById("inputStatus"),
   riskStatus: document.getElementById("riskStatus"),
@@ -140,7 +141,9 @@ const el = {
   payloadBadge: document.getElementById("payloadBadge"),
   receiptCard: document.getElementById("receiptCard"),
   receiptStatus: document.getElementById("receiptStatus"),
-  receiptBody: document.getElementById("receiptBody")
+  receiptBody: document.getElementById("receiptBody"),
+  proofStatus: document.getElementById("proofStatus"),
+  proofList: document.getElementById("proofList")
 };
 
 function loadJson(key, fallback) {
@@ -158,7 +161,11 @@ function saveJson(key, value) {
 
 async function hashValue(value) {
   const normalized = value.trim().toLowerCase();
-  const bytes = new TextEncoder().encode(normalized);
+  return hashText(normalized);
+}
+
+async function hashText(value) {
+  const bytes = new TextEncoder().encode(value);
   const digest = await crypto.subtle.digest("SHA-256", bytes);
   return Array.from(new Uint8Array(digest))
     .map((byte) => byte.toString(16).padStart(2, "0"))
@@ -320,6 +327,26 @@ function countByAction(action) {
   return state.findings.filter((finding) => getAction(finding) === action).length;
 }
 
+function canonicalize(value) {
+  if (Array.isArray(value)) {
+    return `[${value.map(canonicalize).join(",")}]`;
+  }
+  if (value && typeof value === "object") {
+    return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${canonicalize(value[key])}`).join(",")}}`;
+  }
+  return JSON.stringify(value);
+}
+
+async function receiptIntegrityHash(receipt) {
+  const { integrityHash, ...hashable } = receipt;
+  return hashText(canonicalize(hashable));
+}
+
+async function verifyReceipt(receipt) {
+  if (!receipt?.integrityHash) return false;
+  return receipt.integrityHash === await receiptIntegrityHash(receipt);
+}
+
 function render() {
   el.rawText.value = state.rawText;
   renderSummary();
@@ -369,7 +396,7 @@ function renderCategoryControls() {
       <article class="category-card ${meta.severity}">
         <div>
           <h3>${escapeHtml(meta.label)}</h3>
-          <p>${findings.length} item${findings.length === 1 ? "" : "s"} · ${escapeHtml(meta.reason)}</p>
+          <p>${findings.length} item${findings.length === 1 ? "" : "s"} - ${escapeHtml(meta.reason)}</p>
           ${isRevoked ? '<p class="revoked-note">Revocation overrides this category for matching values.</p>' : ""}
         </div>
         <div class="segmented" role="group" aria-label="${escapeHtml(meta.label)} permission">
@@ -432,7 +459,7 @@ function renderSafePrompt() {
   sanitizeText();
   el.safePrompt.textContent = state.sanitizedText;
   el.sendButton.disabled = false;
-  el.payloadBadge.textContent = `${countByAction("mask")} masked · ${countByAction("block")} blocked`;
+  el.payloadBadge.textContent = `${countByAction("mask")} masked - ${countByAction("block")} blocked`;
 }
 
 function renderReceipt() {
@@ -454,12 +481,14 @@ function renderReceipt() {
   el.revokeButton.disabled = receipt.status === "revoked";
   el.copyReceiptButton.disabled = false;
   el.downloadReceiptButton.disabled = false;
+  const integrityPreview = receipt.integrityHash ? `${receipt.integrityHash.slice(0, 12)}...` : "pending";
   el.receiptBody.innerHTML = `
     <dl>
       <div><dt>What happened</dt><dd>${escapeHtml(receipt.whatHappened)}</dd></div>
       <div><dt>Who approved it</dt><dd>${escapeHtml(receipt.authority)}</dd></div>
       <div><dt>Data found</dt><dd>${escapeHtml(receipt.categoriesDetected.join(", "))}</dd></div>
-      <div><dt>Shared with AI</dt><dd>${receipt.allowedCount} allowed, ${receipt.maskedCount} masked, ${receipt.blockedCount} blocked</dd></div>
+      <div><dt>Prepared request</dt><dd>${receipt.allowedCount} allowed, ${receipt.maskedCount} masked, ${receipt.blockedCount} blocked</dd></div>
+      <div><dt>Receipt integrity</dt><dd>Local hash ${escapeHtml(integrityPreview)}. This is tamper-evidence, not a digital signature.</dd></div>
       <div><dt>How access can stop</dt><dd>${escapeHtml(receipt.revocationSummary)}</dd></div>
     </dl>
   `;
@@ -506,6 +535,7 @@ async function createReceipt() {
     status: "active",
     revocationSummary: "Revoking blocks this app from future local reuse of matching original values."
   };
+  receipt.integrityHash = await receiptIntegrityHash(receipt);
 
   state.currentReceipt = receipt;
   state.receipts.unshift(receipt);
@@ -519,7 +549,7 @@ async function createReceipt() {
   renderReceipt();
 }
 
-function revokeCurrentReceipt() {
+async function revokeCurrentReceipt() {
   if (!state.currentReceipt || state.currentReceipt.status === "revoked") return;
   const receipt = state.currentReceipt;
   receipt.status = "revoked";
@@ -531,6 +561,7 @@ function revokeCurrentReceipt() {
       state.revocations.valueHashes.push(hash);
     }
   }
+  receipt.integrityHash = await receiptIntegrityHash(receipt);
   state.receipts = state.receipts.map((item) => item.id === receipt.id ? receipt : item);
   saveJson("adpc_receipts", state.receipts);
   saveJson("adpc_revocations", state.revocations);
@@ -562,6 +593,97 @@ function downloadReceipt() {
   link.download = `${state.currentReceipt.id}.json`;
   link.click();
   URL.revokeObjectURL(url);
+}
+
+async function runProofChecks() {
+  const expectedCategories = [
+    "personName",
+    "dob",
+    "email",
+    "phone",
+    "address",
+    "ssn",
+    "health",
+    "financial",
+    "legal",
+    "creditCard",
+    "apiKey",
+    "password"
+  ];
+  const fixtureValues = [
+    "maya.johnson@example.com",
+    "503-555-0198",
+    "123-45-6789",
+    "4111 1111 1111 1111",
+    "demo-ai-key-FAKE-ONLY",
+    "password=Summer2026"
+  ];
+  const results = [];
+  const categories = new Set(getCategories());
+
+  results.push({
+    ok: state.findings.length >= 12 && expectedCategories.every((category) => categories.has(category)),
+    label: "Expected sensitive categories detected",
+    detail: `${state.findings.length} findings across ${categories.size} categories`
+  });
+
+  const criticalDefaults = state.findings
+    .filter((finding) => ["ssn", "creditCard", "apiKey", "password"].includes(finding.category))
+    .every((finding) => getAction(finding) === "block");
+  results.push({
+    ok: criticalDefaults,
+    label: "Secrets and hard identifiers block by default",
+    detail: `${countByAction("block")} current values are blocked`
+  });
+
+  sanitizeText();
+  const leaks = fixtureValues.filter((value) => state.sanitizedText.includes(value));
+  results.push({
+    ok: leaks.length === 0,
+    label: "Prepared prompt omits raw blocked fixtures",
+    detail: leaks.length ? `Still visible: ${leaks.join(", ")}` : "Known secrets and identifiers are replaced by placeholders"
+  });
+
+  const receiptText = state.currentReceipt ? JSON.stringify(state.currentReceipt) : "";
+  const receiptLeaks = fixtureValues.filter((value) => receiptText.includes(value));
+  results.push({
+    ok: Boolean(state.currentReceipt) && receiptLeaks.length === 0,
+    label: "Receipt stores hashes and sanitized text, not raw fixtures",
+    detail: state.currentReceipt ? "No known blocked fixture appears in the receipt JSON" : "Create a receipt first"
+  });
+
+  const receiptOk = state.currentReceipt ? await verifyReceipt(state.currentReceipt) : false;
+  results.push({
+    ok: receiptOk,
+    label: "Receipt integrity hash verifies locally",
+    detail: state.currentReceipt?.integrityHash ? `${state.currentReceipt.integrityHash.slice(0, 16)}...` : "No receipt hash yet"
+  });
+
+  const revocationActive = state.revocations.valueHashes.length > 0;
+  const revokedFindings = state.findings.filter((finding) => finding.revoked).length;
+  results.push({
+    ok: revocationActive ? revokedFindings > 0 : null,
+    label: "Revocation blocks future matching values",
+    detail: revocationActive ? `${revokedFindings} findings are blocked by prior revocation` : "Revoke and scan again to prove future-use blocking"
+  });
+
+  renderProofResults(results);
+}
+
+function renderProofResults(results) {
+  const passCount = results.filter((result) => result.ok === true).length;
+  const hardFailures = results.filter((result) => result.ok === false).length;
+  el.proofStatus.textContent = hardFailures ? "Needs attention" : `${passCount}/${results.length} passed`;
+  el.proofList.innerHTML = results.map((result) => {
+    const status = result.ok === true ? "pass" : result.ok === false ? "fail" : "warn";
+    const label = result.ok === true ? "Pass" : result.ok === false ? "Check" : "Pending";
+    return `
+      <li class="${status}">
+        <strong>${label}: ${escapeHtml(result.label)}</strong>
+        <span>${escapeHtml(result.detail)}</span>
+      </li>
+    `;
+  }).join("");
 }
 
 function resetApp() {
@@ -604,6 +726,7 @@ el.resetButton.addEventListener("click", resetApp);
 el.sendButton.addEventListener("click", createReceipt);
 el.copyReceiptButton.addEventListener("click", copyReceipt);
 el.downloadReceiptButton.addEventListener("click", downloadReceipt);
+el.runProofButton.addEventListener("click", runProofChecks);
 el.revokeButton.addEventListener("click", revokeCurrentReceipt);
 el.rawText.addEventListener("input", () => {
   state.rawText = el.rawText.value;

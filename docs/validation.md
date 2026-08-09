@@ -1,4 +1,4 @@
-# Hackathon Validation
+# Reclaim AI Hackathon Validation
 
 ## Criteria Check
 
@@ -8,6 +8,8 @@
 - Local detection works without a server or paid API.
 - Policy controls update the sanitized prompt.
 - Receipt creation stores a clear local record.
+- Receipt integrity hash verifies locally.
+- Proof checks validate the demo invariants.
 - Revocation marks the receipt revoked and blocks matching values on the next scan.
 - No raw API keys or secrets are committed.
 
@@ -45,9 +47,13 @@
 6. Confirm the safe prompt contains placeholders, not raw secrets.
 7. Click `Create safe AI request`.
 8. Confirm a data-use receipt appears with authority and counts.
-9. Click `Revoke local access`.
-10. Click `Scan note` again.
-11. Confirm revoked values are forced to blocked.
+9. Click `Run proof checks`.
+10. Confirm 5 of 6 proof checks pass, with revocation pending.
+11. Click `Revoke local access`.
+12. Click `Scan note` again.
+13. Confirm revoked values are forced to blocked.
+14. Click `Run proof checks`.
+15. Confirm 6 of 6 proof checks pass.
 
 ## Four-Minute Script
 
@@ -79,4 +85,3 @@
 - Open in a clean browser.
 - Submit the repo and working link before polishing.
 - Stop coding after submission unless a blocking bug appears.
-

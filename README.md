@@ -1,6 +1,6 @@
-# AI Data Permission Cockpit
+# Reclaim AI
 
-Not logs for engineers. Accountability for everyone else.
+Make every AI permission visible, explainable, and reclaimable.
 
 This prototype answers the Claude Impact Portland governance prompt:
 
@@ -13,9 +13,11 @@ The app runs a local privacy preflight before text is sent to an AI assistant:
 1. Detects sensitive data in a messy note.
 2. Explains each finding in plain language.
 3. Lets the user allow, mask, or block data categories.
-4. Produces the sanitized prompt the AI would actually see.
+4. Produces the sanitized prompt prepared for the mock AI request.
 5. Creates a local data-use receipt.
-6. Revokes a receipt by blocking future local reuse of matching values.
+6. Creates a local receipt-integrity hash.
+7. Runs visible proof checks against the demo claims.
+8. Revokes a receipt by blocking future local reuse of matching values.
 
 ## What Is Real
 
@@ -23,6 +25,8 @@ The app runs a local privacy preflight before text is sent to an AI assistant:
 - Permission controls by data category.
 - Sanitized prompt generation.
 - Local receipts stored in browser storage.
+- Local receipt-integrity hashes for tamper-evidence.
+- Visible proof checks for the demo invariants.
 - Revocation denylist using value hashes.
 - Future scans force revoked values to blocked.
 
@@ -35,6 +39,12 @@ The app runs a local privacy preflight before text is sent to an AI assistant:
 ## Privacy Limits
 
 Revocation fully controls only data this app manages locally. It cannot unsend plaintext already disclosed to a hosted provider. The prototype is intentionally honest about that boundary.
+
+## Demo Claims
+
+This demo proves local detection, policy enforcement, sanitization, receipt generation, integrity checking, and local future-use blocking against synthetic fixtures.
+
+It does not prove detector completeness, production encryption, provider deletion, legal compliance, or third-party retention behavior.
 
 ## Run
 
@@ -65,8 +75,10 @@ Then enable GitHub Pages from the `master` branch and repository root.
 2. Click `Scan note`.
 3. Review findings and permission controls.
 4. Click `Create safe AI request`.
-5. Click `Revoke local access`.
-6. Click `Scan note` again and see revoked values forced to blocked.
+5. Click `Run proof checks`; before revocation, 5 of 6 checks should pass and revocation should be pending.
+6. Click `Revoke local access`.
+7. Click `Scan note` again and see revoked values forced to blocked.
+8. Click `Run proof checks`; after revocation, 6 of 6 checks should pass.
 
 ## Resolved Assumptions
 
@@ -84,5 +96,6 @@ Then enable GitHub Pages from the `master` branch and repository root.
 
 - `node --check app.js` passed.
 - Local server returned HTTP 200.
-- Browser demo path passed with 15 findings, 4 default blocked values, receipt creation, receipt download enabled, local revocation, and 15 revoked values forced to blocked on re-scan.
+- Browser demo path passed with 15 expected synthetic findings, 4 default blocked values, receipt creation, receipt download enabled, receipt integrity verification, local revocation, and 15 revoked values forced to blocked on re-scan.
+- Proof checks showed 5/6 passed before revocation and 6/6 passed after revocation.
 - Browser console check showed no errors during the golden path.
