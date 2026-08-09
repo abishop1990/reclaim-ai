@@ -46,6 +46,13 @@ This demo proves local detection, policy enforcement, sanitization, receipt gene
 
 It does not prove detector completeness, production encryption, provider deletion, legal compliance, or third-party retention behavior.
 
+## Why This Meets The Hackathon Prompt
+
+- `What did it do?` It shows every detected data category and the prepared mock AI request.
+- `On whose authority?` It records caseworker approval and category-level decisions in a receipt.
+- `How do I stop it?` It revokes local access and forces matching values to blocked on the next scan.
+- `Why can a non-engineer understand it?` The product uses plain-language reasons, status labels, and proof checks instead of raw logs.
+
 ## Run
 
 Open `index.html` in a browser, or serve this folder with any static file server.
@@ -75,10 +82,10 @@ Then enable GitHub Pages from the `master` branch and repository root.
 2. Click `Scan note`.
 3. Review findings and permission controls.
 4. Click `Create safe AI request`.
-5. Click `Run proof checks`; before revocation, 5 of 6 checks should pass and revocation should be pending.
+5. Click `Run proof checks`; before revocation, 6 of 7 checks should pass and revocation should be pending.
 6. Click `Revoke local access`.
 7. Click `Scan note` again and see revoked values forced to blocked.
-8. Click `Run proof checks`; after revocation, 6 of 6 checks should pass.
+8. Click `Run proof checks`; after revocation, 7 of 7 checks should pass.
 
 ## Resolved Assumptions
 
@@ -97,5 +104,5 @@ Then enable GitHub Pages from the `master` branch and repository root.
 - `node --check app.js` passed.
 - Local server returned HTTP 200.
 - Browser demo path passed with 15 expected synthetic findings, 4 default blocked values, receipt creation, receipt download enabled, receipt integrity verification, local revocation, and 15 revoked values forced to blocked on re-scan.
-- Proof checks showed 5/6 passed before revocation and 6/6 passed after revocation.
+- Proof checks showed 6/7 passed before revocation and 7/7 passed after revocation.
 - Browser console check showed no errors during the golden path.

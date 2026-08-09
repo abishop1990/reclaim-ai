@@ -48,23 +48,23 @@
 7. Click `Create safe AI request`.
 8. Confirm a data-use receipt appears with authority and counts.
 9. Click `Run proof checks`.
-10. Confirm 5 of 6 proof checks pass, with revocation pending.
+10. Confirm 6 of 7 proof checks pass, with revocation pending.
 11. Click `Revoke local access`.
 12. Click `Scan note` again.
 13. Confirm revoked values are forced to blocked.
 14. Click `Run proof checks`.
-15. Confirm 6 of 6 proof checks pass.
+15. Confirm 7 of 7 proof checks pass.
 
 ## Four-Minute Script
 
 0:00-0:20:
-"I picked governance. I built this for a Portland nonprofit caseworker who wants AI help but cannot accidentally expose client data."
+"I picked governance: what did the agent use, whose authority allowed it, and how do you stop it. I built Reclaim AI for a Portland nonprofit caseworker who wants AI help without accidentally exposing client data."
 
 0:20-0:50:
 "This is the messy note they might paste into Claude: client identity, health context, housing hardship, payment info, plus an accidental API key and password."
 
 0:50-1:40:
-"The cockpit scans locally and explains the risk in plain English. Secrets and payment data are blocked. Identity and contact data are masked."
+"The cockpit scans locally with browser code, not an AI classifier. Secrets and payment data are blocked. Identity and contact data are masked."
 
 1:40-2:20:
 "The user can change the permission category by category. The right panel shows the exact prompt the AI would see."
@@ -76,7 +76,7 @@
 "Now I revoke access. Re-scanning the same data forces every matching original value to blocked because those hashes are on the local denylist."
 
 3:35-4:00:
-"This does not pretend to unsend data from an outside provider. It prevents unnecessary disclosure, makes consent visible, and fully revokes what this app controls."
+"This does not pretend to unsend data from an outside provider. It prevents unnecessary disclosure, makes consent visible, and proves future-use blocking for what this app controls."
 
 ## Last 15 Minutes
 

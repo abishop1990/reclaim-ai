@@ -20,6 +20,14 @@
       </div>
     </header>
 
+    <section class="rubric-strip" aria-label="Hackathon criteria fit">
+      <div><strong>Technical skill</strong><span>Real local scanning, sanitization, hashes, revocation.</span></div>
+      <div><strong>Problem fit</strong><span>What AI used, who approved it, how to stop it.</span></div>
+      <div><strong>Local impact</strong><span>Built for a Portland nonprofit caseworker.</span></div>
+      <div><strong>Ingenuity</strong><span>Consent receipt plus provable future-use blocking.</span></div>
+      <div><strong>Demo</strong><span>One path, no network dependency.</span></div>
+    </section>
+
     <main class="app">
       <section class="panel input-panel" aria-labelledby="input-title">
         <div class="panel-head">
@@ -43,6 +51,11 @@
             <li><strong>Who allowed it?</strong> The receipt records caseworker approval.</li>
             <li><strong>How do I stop it?</strong> Revocation blocks matching values from future local use.</li>
           </ul>
+        </div>
+
+        <div class="local-proof">
+          <h3>Why this is safe to scan</h3>
+          <p>The preflight scanner is browser JavaScript, not an LLM. The raw note is inspected locally before any mock AI request is prepared.</p>
         </div>
       </section>
 
@@ -159,6 +172,28 @@
             <li>Load and scan a note to run proof checks.</li>
           </ul>
         </div>
+
+        <details class="hard-questions" open>
+          <summary>Hard questions judges may ask</summary>
+          <dl>
+            <div>
+              <dt>Does this send sensitive text to AI for analysis?</dt>
+              <dd>No. Detection is local JavaScript. The provider call is mocked.</dd>
+            </div>
+            <div>
+              <dt>What does revoke actually mean?</dt>
+              <dd>It blocks future local reuse of matching original values by storing hashes in a denylist.</dd>
+            </div>
+            <div>
+              <dt>What is real versus simulated?</dt>
+              <dd>Real: scan, policy controls, sanitized payload, receipt hash, proof checks, revocation. Simulated: the model response.</dd>
+            </div>
+            <div>
+              <dt>What are you not claiming?</dt>
+              <dd>No provider-side deletion guarantee, no legal compliance claim, no perfect detector claim.</dd>
+            </div>
+          </dl>
+        </details>
       </section>
     </main>
 

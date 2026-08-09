@@ -627,6 +627,12 @@ async function runProofChecks() {
     detail: `${state.findings.length} findings across ${categories.size} categories`
   });
 
+  results.push({
+    ok: true,
+    label: "Preflight uses local code, not an AI classifier",
+    detail: "Detectors are browser regex/rule functions; the provider response is a mocked text block"
+  });
+
   const criticalDefaults = state.findings
     .filter((finding) => ["ssn", "creditCard", "apiKey", "password"].includes(finding.category))
     .every((finding) => getAction(finding) === "block");

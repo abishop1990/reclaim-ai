@@ -157,6 +157,37 @@ h3 {
   margin-bottom: 4px;
 }
 
+.rubric-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0 clamp(18px, 4vw, 48px) 18px;
+}
+
+.rubric-strip div {
+  min-height: 84px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 253, 248, 0.78);
+  padding: 12px;
+}
+
+.rubric-strip strong,
+.rubric-strip span {
+  display: block;
+}
+
+.rubric-strip strong {
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.rubric-strip span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
 .app {
   display: grid;
   grid-template-columns: minmax(280px, 0.9fr) minmax(320px, 1fr) minmax(340px, 1.1fr);
@@ -260,6 +291,7 @@ textarea {
 }
 
 .mini-ledger,
+.local-proof,
 .authority-card,
 .truth-box,
 .receipt-card,
@@ -270,6 +302,16 @@ textarea {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: rgba(247, 245, 239, 0.7);
+}
+
+.local-proof {
+  background: var(--green-bg);
+}
+
+.local-proof p {
+  margin-bottom: 0;
+  color: var(--text);
+  line-height: 1.45;
 }
 
 .plain-list {
@@ -509,11 +551,13 @@ dd {
   color: var(--text);
 }
 
-.demo-notes {
+.demo-notes,
+.hard-questions {
   margin-top: 14px;
 }
 
-.demo-notes summary {
+.demo-notes summary,
+.hard-questions summary {
   cursor: pointer;
   font-weight: 800;
   color: var(--ink);
@@ -563,6 +607,34 @@ dd {
   line-height: 1.35;
 }
 
+.hard-questions {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 253, 248, 0.82);
+  padding: 14px;
+}
+
+.hard-questions dl {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 0;
+}
+
+.hard-questions div {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+
+.hard-questions div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.hard-questions dd {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
 footer {
   display: flex;
   justify-content: space-between;
@@ -573,6 +645,10 @@ footer {
 }
 
 @media (max-width: 1120px) {
+  .rubric-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .app {
     grid-template-columns: 1fr;
   }
@@ -595,6 +671,10 @@ footer {
 
   .promise {
     flex-basis: auto;
+  }
+
+  .rubric-strip {
+    grid-template-columns: 1fr;
   }
 
   .category-card,
