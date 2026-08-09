@@ -46,6 +46,19 @@ python -m http.server 4173
 
 Then open `http://localhost:4173`.
 
+## Publish
+
+This is a static app. It can be hosted from the repository root on GitHub Pages, Netlify, Cloudflare Pages, Vercel static output, or any plain file server.
+
+Recommended GitHub flow:
+
+```powershell
+git remote add origin https://github.com/OWNER/ai-data-permission-cockpit.git
+git push -u origin master
+```
+
+Then enable GitHub Pages from the `master` branch and repository root.
+
 ## Demo Path
 
 1. Click `Load Portland case note`.
@@ -66,3 +79,10 @@ Then open `http://localhost:4173`.
 ## Pitch
 
 > DLP tells security what leaked. AI gateways control traffic. Consent platforms record permission. This cockpit makes AI data sharing understandable and revocable for the person whose data is at stake.
+
+## Latest Validation
+
+- `node --check app.js` passed.
+- Local server returned HTTP 200.
+- Browser demo path passed with 15 findings, 4 default blocked values, receipt creation, receipt download enabled, local revocation, and 15 revoked values forced to blocked on re-scan.
+- Browser console check showed no errors during the golden path.
